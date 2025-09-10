@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Максим Кузнєцов - C++ Developer</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #2d3748;
+            background: linear-gradient(135deg, #f0fdfa 0%, #ccfbf1 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #0891b2 0%, #0e7490 100%);
+            color: white;
+            padding: 40px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 40px;
+        }
+        
+        .profile-photo {
+            width: 120px;
+            height: 160px;
+            border-radius: 12px;
+            border: 3px solid white;
+            object-fit: cover;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+        
+        .header-text {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .name {
+            margin: 0;
+            text-align: left;
+        }
+        
+        .title {
+            margin: 0;
+            text-align: left;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="1" fill="white" fill-opacity="0.1"/><circle cx="80" cy="80" r="1" fill="white" fill-opacity="0.1"/><circle cx="40" cy="60" r="1" fill="white" fill-opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>');
+            opacity: 0.1;
+        }
+        
+        .name {
+            font-size: 3em;
+            font-weight: 300;
+            margin-bottom: 10px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .title {
+            font-size: 1.3em;
+            opacity: 0.9;
+            font-weight: 300;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 0;
+        }
+        
+        .sidebar {
+            background: #f7fafc;
+            padding: 40px 30px;
+            border-right: 1px solid #e2e8f0;
+        }
+        
+        .content {
+            padding: 40px 30px;
+        }
+        
+        .section {
+            margin-bottom: 35px;
+        }
+        
+        .section-title {
+            font-size: 1.4em;
+            color: #2d3748;
+            margin-bottom: 20px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #0891b2;
+            position: relative;
+        }
+        
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: 0.95em;
+            padding: 8px 12px;
+            background: #ffffff;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+            transition: all 0.2s ease;
+        }
+        
+        .contact-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 2px 8px rgba(8, 145, 178, 0.1);
+        }
+        
+        .contact-icon {
+            width: 20px;
+            height: 20px;
+            margin-right: 12px;
+            opacity: 0.7;
+        }
+        
+        .contact-item a {
+            color: #0891b2;
+            text-decoration: none;
+        }
+        
+        .contact-item a:hover {
+            text-decoration: underline;
+        }
+        
+        .skill-category {
+            margin-bottom: 20px;
+        }
+        
+        .skill-category h4 {
+            color: #2d3748;
+            margin-bottom: 8px;
+            font-size: 1.1em;
+        }
+        
+        .skill-list {
+            color: #666;
+            line-height: 1.8;
+        }
+        
+        .experience-item {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #ffffff;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid #0891b2;
+        }
+        
+        .experience-item:last-child {
+            border-bottom: none;
+        }
+        
+        .job-title {
+            font-size: 1.2em;
+            color: #2d3748;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .company {
+            color: #0891b2;
+            font-weight: 500;
+            margin-bottom: 5px;
+        }
+        
+        .duration {
+            color: #7f8c8d;
+            font-size: 0.9em;
+            margin-bottom: 10px;
+        }
+        
+        .description {
+            color: #666;
+        }
+        
+        .description ul {
+            padding-left: 20px;
+            margin-top: 10px;
+        }
+        
+        .description li {
+            margin-bottom: 8px;
+        }
+        
+        .education-item {
+            margin-bottom: 25px;
+            padding: 18px;
+            background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 100%);
+            border-radius: 10px;
+            border-top: 3px solid #14b8a6;
+            position: relative;
+        }
+        
+        
+        .degree {
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 5px;
+        }
+        
+        .school {
+            color: #0891b2;
+            margin-bottom: 5px;
+        }
+        
+        .project-item {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #fff7ed;
+            border-radius: 12px;
+            border-left: 6px solid #f97316;
+            position: relative;
+            box-shadow: 0 2px 10px rgba(249, 115, 22, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        
+        .project-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(249, 115, 22, 0.15);
+        }
+        
+        .project-title {
+            font-weight: 600;
+            color: #2d3748;
+            margin-bottom: 8px;
+        }
+        
+        .tech-stack {
+            color: #dc2626;
+            font-size: 0.9em;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .personal-qualities {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+        
+        .quality-item {
+            background: linear-gradient(135deg, #f0fdfa 0%, #ffffff 100%);
+            padding: 14px 18px;
+            border-radius: 20px;
+            border: 2px solid #14b8a6;
+            font-size: 0.95em;
+            position: relative;
+            text-align: center;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 60px;
+        }
+        
+        
+        .quality-item:hover {
+            transform: scale(1.02);
+            border-color: #0891b2;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+            
+            .name {
+                font-size: 2.2em;
+            }
+            
+            .personal-qualities {
+                grid-template-columns: 1fr;
+            }
+            
+            .header {
+                padding: 30px 20px;
+                text-align: center;
+            }
+            
+            .profile-photo {
+                position: relative;
+                top: 20px;
+                right: 0;
+                margin: 0 auto 20px;
+                width: 100px;
+                height: 130px;
+            }
+            
+            .sidebar, .content {
+                padding: 30px 20px;
+            }
+        }
+        
+        .objective {
+            background: linear-gradient(135deg, #0891b2 0%, #0e7490 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .objective h3 {
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        
+        .additional-info {
+            background: linear-gradient(135deg, #f0fdfa 0%, #ecfdf5 100%);
+            padding: 20px;
+            border-radius: 12px;
+            border: 2px dashed #14b8a6;
+            position: relative;
+        }
+        
+        
+        .additional-info ul {
+            list-style: none;
+        }
+        
+        .additional-info li {
+            padding: 5px 0;
+            position: relative;
+            padding-left: 20px;
+        }
+        
+        .additional-info li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #14b8a6;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <img src="photo.jpg" alt="Максим Кузнєцов" class="profile-photo">
+            <div class="header-text">
+                <h1 class="name">Максим Кузнєцов</h1>
+                <p class="title">Junior C++ Developer</p>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <div class="sidebar">
+                <div class="section">
+                    <h3 class="section-title">Контактна інформація</h3>
+                    <div class="contact-item">
+                        <svg class="contact-icon" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10 12a2 2 0 100-4 2 2 0 000 4z"/>
+                            <path fill-rule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clip-rule="evenodd"/>
+                        </svg>
+                        <span>Київ, Україна</span>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <svg class="contact-icon" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
+                        </svg>
+                        <a href="tel:+380999155090">+380 99 9155090</a>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <svg class="contact-icon" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+                            <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+                        </svg>
+                        <a href="mailto:makctony@ukr.net">makctony@ukr.net</a>
+                    </div>
+                    
+                    <div class="contact-item">
+                        <svg class="contact-icon" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M12.316 3.051a1 1 0 01.633 1.265l-4 12a1 1 0 11-1.898-.632l4-12a1 1 0 011.265-.633zM5.707 6.293a1 1 0 010 1.414L3.414 10l2.293 2.293a1 1 0 11-1.414 1.414l-3-3a1 1 0 010-1.414l3-3a1 1 0 011.414 0zm8.586 0a1 1 0 011.414 0l3 3a1 1 0 010 1.414l-3 3a1 1 0 11-1.414-1.414L16.586 10l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd"/>
+                        </svg>
+                        <a href="https://github.com/TonyLayt" target="_blank">GitHub Profile</a>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h3 class="section-title">Технічні навички</h3>
+                    
+                    <div class="skill-category">
+                        <h4>Мови програмування</h4>
+                        <div class="skill-list">C++ (основний), Python (вище базового), SQL, JavaScript (базовий)</div>
+                    </div>
+                    
+                    <div class="skill-category">
+                        <h4>Фреймворки та бібліотеки</h4>
+                        <div class="skill-list">PyQt, Tkinter, Socket (TCP/UDP), SFML, Unreal Engine 5 (C++ API)</div>
+                    </div>
+                    
+                    <div class="skill-category">
+                        <h4>Концепти</h4>
+                        <div class="skill-list">ООП, робота з пам'яттю (Stack/Heap), багатопоточність (основи), мережеві протоколи</div>
+                    </div>
+                    
+                    <div class="skill-category">
+                        <h4>Бази даних</h4>
+                        <div class="skill-list">MySQL, SQLite (базові знання)</div>
+                    </div>
+                    
+                    <div class="skill-category">
+                        <h4>Інструменти</h4>
+                        <div class="skill-list">Git/GitHub, Visual Studio, VS Code, Unreal Engine Editor</div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h3 class="section-title">Особисті якості</h3>
+                    <div class="personal-qualities">
+                        <div class="quality-item">Швидко навчаюсь новому</div>
+                        <div class="quality-item">Орієнтований на результат</div>
+                        <div class="quality-item">Вмію працювати в команді та самостійно</div>
+                        <div class="quality-item">Постійно вдосконалюю технічні навички</div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h3 class="section-title">Додаткові відомості</h3>
+                    <div class="additional-info">
+                        <ul>
+                            <li>Англійська мова — A2 (в процесі вдосконалення)</li>
+                            <li>Водійські права категорії В</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="content">
+                <div class="objective">
+                    <h3>Мета</h3>
+                    <p>Пошук позиції Junior C++ Developer (Game Development / Software Engineering), щоб застосувати знання C++ та розвивати навички у створенні програмних продуктів і набиратися комерційного досвіду</p>
+                </div>
+                
+                <div class="section">
+                    <h3 class="section-title">Освіта</h3>
+                    
+                    <div class="education-item">
+                        <div class="degree">Бакалавр, Інженерія програмного забезпечення (4 курс)</div>
+                        <div class="school">Європейський університет</div>
+                        <div class="duration">2023 – теперішній час</div>
+                    </div>
+                    
+                    <div class="education-item">
+                        <div class="degree">Магістр права</div>
+                        <div class="school">Київський національний торговельно-економічний університет</div>
+                        <div class="duration">2014 – 2018</div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h3 class="section-title">Досвід роботи</h3>
+                    
+                    <div class="experience-item">
+                        <div class="job-title">Експертна група</div>
+                        <div class="company">Державна служба</div>
+                        <div class="duration">2018 – теперішній час</div>
+                        <div class="description">
+                            <ul>
+                                <li>Робота в експертній групі (цифрові послуги, соціальні сервіси, інтеграція систем)</li>
+                                <li>Участь у проектах із цифровізації (досвід взаємодії з ІТ-фахівцями та розробкою технічної документації)</li>
+                                <li>Розвиток аналітичного мислення, системності та управлінських навичок</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <h3 class="section-title">Проекти</h3>
+                    
+                    <div class="project-item">
+                        <div class="project-title">Run Justin</div>
+                        <div class="tech-stack">C++, SFML</div>
+                        <div class="description">
+                            2D інді-гра у стилі ранер. Повна розробка від базового прототипу до ігрової логіки. 
+                            Реалізував нескінченний рух платформ і колізії гравця, додав ворогів, декор та ігрові механіки.
+                        </div>
+                    </div>
+                    
+                    <div class="project-item">
+                        <div class="project-title">Unreal Engine VR Prototype</div>
+                        <div class="tech-stack">C++, Unreal Engine 5</div>
+                        <div class="description">
+                            Навчальний VR-проект під Meta Quest 3. Повна розробка сцени та VR-гравця. 
+                            Реалізував огляд від першої особи та рухи руками через контролери (skeletal mesh).
+                        </div>
+                    </div>
+                    
+                    <div class="project-item">
+                        <div class="project-title">Escape from the Labyrinth</div>
+                        <div class="tech-stack">Phaser.js, JavaScript</div>
+                        <div class="description">
+                            2D інді-гра з випадковою генерацією лабіринту. Повна розробка від стартового меню до геймплею. 
+                            Реалізував рух і анімацію персонажа, систему освітлення з динамічними тінями, використав алгоритм випадкової генерації лабіринту.
+                        </div>
+                    </div>
+                    
+                    <div class="project-item">
+                        <div class="project-title">Телефонний довідник</div>
+                        <div class="tech-stack">Python, SQL, Socket, PyQt</div>
+                        <div class="description">
+                            Корпоративний клієнт-серверний застосунок. Повна розробка клієнтської та серверної частини. 
+                            Створив графічний інтерфейс на PyQt, реалізував збереження даних у SQLite та обмін через Socket.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
